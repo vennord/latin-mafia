@@ -3,157 +3,125 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0b0d1a">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#14141d">
 <title>VENNO × Latin Mafia</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;900&family=Instrument+Serif&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE: private invite from an artist to artists — calm, nocturnal, sure of itself
-   IDEA: the album's night: Casa de Campo sun fading into Boca Chica after dark
-   PICTURE: their illustration in the album world, floating over a living night sky
-   COLOUR and TYPE: midnight, periwinkle, one warm ember; Archivo heavy, Instrument Serif, JetBrains Mono labels
-   LAYOUT: invite header, hero (title + story | photo), song previews with player, now-playing bar */
-:root{color-scheme:dark;--bg:#0b0d1a;--ink:#f7efe3;--dim:#aab0d0;--glow:#aebcff;--ember:#ff8a5c;--line:rgba(174,188,255,.16);--card:rgba(18,22,48,.55)}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:24px}
-html,body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
-.lbl{font:700 12px/1.3 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase}
+/* VOICE: private invite, calm and sure
+   IDEA: the album's night: Casa de Campo by day into Boca Chica after dark
+   PICTURE: their illustration in the album world, still, over a slow night sky
+   COLOUR and TYPE: #14141d night, periwinkle #b0c8ff; Artico title, Georgia, mono labels
+   LAYOUT: reference measurements: 1260px wrap, .86/1.14 hero, flat track list, bottom dock */
+@font-face{font-family:Artico;src:url(artico.woff) format('woff');font-display:swap}
+:root{color-scheme:dark;--accent:#b0c8ff;--glow:#233965;--muted:#c5bdc5;--line:#ffffff26;--ink:#fff4ea;--bg:#14141d;--ember:#ff8a5c}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at 95% 0%,var(--glow),transparent 40rem),var(--bg);color:var(--ink);font:16px/1.5 Arial,sans-serif;-webkit-tap-highlight-color:transparent;overflow-x:clip}
+body.playing{padding-bottom:calc(83px + env(safe-area-inset-bottom))}
+a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+h1,h2,p,figure{margin:0}.wrap{position:relative;z-index:1;width:min(1260px,92vw);margin:auto}
+.mono,.button,.track-time,.track-num{font:700 11px/1.3 ui-monospace,Menlo,monospace;text-transform:uppercase;letter-spacing:.11em}.tag{color:var(--accent)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 
 <style>
-.sky{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;background:radial-gradient(130% 90% at 85% -10%,#24306e 0%,transparent 55%),radial-gradient(120% 80% at 50% 120%,#1a2150 0%,#0b0d1a 60%)}
+.sky{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
 .orb{position:absolute;border-radius:50%;will-change:transform;transform:translateZ(0)}
-.o1{width:60vmax;height:60vmax;left:-18vmax;top:-22vmax;background:radial-gradient(circle,rgba(74,91,214,.5),transparent 65%);animation:d1 26s ease-in-out infinite alternate}
-.o2{width:52vmax;height:52vmax;right:-20vmax;top:8vh;background:radial-gradient(circle,rgba(138,123,255,.42),transparent 65%);animation:d2 32s ease-in-out infinite alternate}
-.o3{width:44vmax;height:44vmax;left:18vw;bottom:-24vmax;background:radial-gradient(circle,rgba(255,122,77,.22),transparent 62%);animation:d3 22s ease-in-out infinite alternate}
-.o4{width:34vmax;height:34vmax;left:45vw;top:35vh;background:radial-gradient(circle,rgba(47,208,200,.12),transparent 65%);animation:d1 38s ease-in-out infinite alternate-reverse}
+.o1{width:60vmax;height:60vmax;left:-20vmax;top:-24vmax;background:radial-gradient(circle,rgba(60,80,170,.32),transparent 65%);animation:d1 28s ease-in-out infinite alternate}
+.o2{width:52vmax;height:52vmax;right:-20vmax;top:10vh;background:radial-gradient(circle,rgba(110,100,220,.24),transparent 65%);animation:d2 34s ease-in-out infinite alternate}
+.o3{width:44vmax;height:44vmax;left:18vw;bottom:-26vmax;background:radial-gradient(circle,rgba(255,122,77,.12),transparent 62%);animation:d3 24s ease-in-out infinite alternate}
 @keyframes d1{to{transform:translate(18vw,14vh) scale(1.15)}}
 @keyframes d2{to{transform:translate(-22vw,20vh) scale(.9)}}
 @keyframes d3{to{transform:translate(-16vw,-12vh) scale(1.2)}}
 #stars{position:absolute;inset:0;width:100%;height:100%}
-.grain{position:absolute;inset:0;opacity:.06;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-.wrap{position:relative;z-index:1;max-width:1200px;margin:0 auto;padding:0 max(5vw,20px)}
 </style>
-<div class="sky" aria-hidden="true"><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div><div class="orb o4"></div><canvas id="stars"></canvas><div class="grain"></div></div>
-
-<div class="wrap">
-<style>
-.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:calc(env(safe-area-inset-top) + clamp(20px,3vw,36px)) 0 22px;border-bottom:1px solid var(--line)}
-.logo{display:block;line-height:0}.logo img{display:block;height:24px;width:auto}
-.inv{text-align:right;display:grid;gap:4px}
-.inv .a{color:var(--ink)}.inv .b{color:var(--glow)}
-@media(max-width:560px){.logo img{height:19px}.inv .lbl{font-size:10px;letter-spacing:.12em}}
-</style>
-<header class="top">
-  <span class="logo"><img src="venno-logo.png" alt="VENNO" width="206" height="44"></span>
-  <span class="inv"><span class="lbl a">Hoy se bebe, mañana vemo</span><span class="lbl b">Private feature invite</span></span>
-</header>
+<div class="sky" aria-hidden="true"><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div><canvas id="stars"></canvas></div>
 
 <style>
-.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.18fr);grid-template-areas:"head art" "copy art" "cta art";column-gap:clamp(28px,6vw,72px);align-items:start;padding:clamp(40px,6vw,80px) 0 clamp(48px,7vw,96px)}
-.head{grid-area:head}.copy{grid-area:copy}.cta{grid-area:cta}.artw{grid-area:art;align-self:center}
-.eye{color:var(--glow);margin:0 0 18px}
-h1{margin:0;font-weight:900;line-height:.88;letter-spacing:-.045em;font-size:clamp(60px,6.6vw,104px);text-wrap:balance}
-.story{margin:28px 0 0;font-size:clamp(18px,1.7vw,21px);line-height:1.5;max-width:31em}
-.story2{margin:18px 0 0;color:var(--dim);font-size:clamp(16px,1.3vw,17px);max-width:34em}
-.btn{display:inline-flex;align-items:center;gap:12px;margin-top:34px;padding:18px 26px;min-height:56px;background:var(--glow);color:#0b0d1a;text-decoration:none;border-radius:2px;transition:transform .25s,box-shadow .25s,background .25s;box-shadow:0 12px 40px -12px rgba(174,188,255,.6)}
-.btn:hover{transform:translateY(-2px);background:#c3ceff;box-shadow:0 18px 50px -12px rgba(174,188,255,.8)}
-.btn:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
-.btn svg{width:14px;height:14px;animation:bob 1.8s ease-in-out infinite}
-@keyframes bob{50%{transform:translateY(3px)}}
-.artw{position:relative}
-.art{position:relative;margin:0;border-radius:2px;overflow:hidden;box-shadow:0 40px 90px -30px rgba(0,0,0,.85),0 0 0 1px rgba(174,188,255,.3)}
-.art img{display:block;width:100%;height:auto}
-.cap{margin-top:18px;color:var(--dim)}
-@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "art" "copy" "cta"}.artw{margin:28px 0 0;perspective:none}.art{border-radius:12px}.story{margin-top:28px}.btn{display:flex;justify-content:center;width:100%}}
+.mast{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 0;padding-top:calc(22px + env(safe-area-inset-top));border-bottom:1px solid var(--line)}
+.mast svg{display:block;width:101px;height:auto}.mast p{text-align:right}
+@media(max-width:720px){.mast{padding:16px 0;padding-top:calc(16px + env(safe-area-inset-top))}.mast svg{width:82px}.mast p{font-size:9px}}
 </style>
-<section class="hero">
-  <div class="head">
-    <p class="lbl eye">VENNO × Latin Mafia</p>
-    <h1>latin<br>mafia</h1>
-  </div>
-  <div class="artw">
-    <figure class="art"><img src="latin-mafia.jpg" alt="Latin Mafia illustrated in the album's world" width="989" height="553"></figure>
-    <p class="lbl cap">Latin Mafia in the album world</p>
-  </div>
-  <div class="copy">
-    <p class="story">I’ve been trying different sounds on this project, and we’re going for a distinct creative direction for the visuals. A lot of the songs have an upbeat rhythm and vibe, but the lyrics are darker. If I had to describe the songs in one word, it’d be contrast. The album starts in Casa de Campo during the day and ends up in Boca Chica at night.</p>
-    <p class="story2">We’re building a visual identity around those two places. Our animation team is creating a world for the music videos and visualizers, with characters and settings that carry across the album.</p>
-  </div>
-  <div class="cta"><a class="btn lbl" href="#demos">Hear the demos <svg viewBox="0 0 14 14"><path d="M7 1v11M2 7.5 7 12.5l5-5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a></div>
+<header class="wrap mast"><a href="#" aria-label="VENNO"><svg aria-label="VENNO" role="img" viewBox="42 5 3578 734" xmlns="http://www.w3.org/2000/svg"><g fill="currentColor" transform="translate(0 720) scale(1 -1)"><path d="M42 696V0H370L698 696H659L370 110L81 696Z"/><path d="M120 696H627V520H302V432H572V265H302V176H627V0H120Z" transform="translate(740 0)"/><path d="M99 1V697H138L624 224V697H661V1Z" transform="translate(1480 0)"/><path d="M99 1V697H138L624 224V697H661V1Z" transform="translate(2220 0)"/><path d="M370 715Q449 715 515.5 676Q582 637 621 570Q660 503 660 425V271Q660 193 621 126Q582 59 515.5 20Q449 -19 370 -19Q291 -19 224.5 20Q158 59 119 126Q80 193 80 271V425Q80 503 119 570Q158 637 224.5 676Q291 715 370 715ZM370 155Q417 155 447 189Q477 223 477 271V426Q477 475 447 508Q417 541 370 541Q322 541 292 508Q262 475 262 426V271Q262 223 292 189Q322 155 370 155Z" transform="translate(2960 0)"/></g></svg></a><p class="mono">Hoy Se Bebe, Mañana Vemo<br><span class="tag">Private feature invite</span></p></header>
+
+<main class="wrap">
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);gap:clamp(24px,4vw,68px);align-items:center;padding:clamp(36px,5.4vw,80px) 0 42px}
+.hero h1{font:400 clamp(3.6rem,7vw,7.7rem)/.88 Artico,Arial,sans-serif;letter-spacing:-.08em;text-transform:lowercase;margin:12px 0 17px;overflow-wrap:anywhere}
+.hero .note{font-size:clamp(17px,1.6vw,21px);max-width:42ch}
+.concept{color:var(--muted);font-size:14px;margin:14px 0 21px;max-width:53ch}
+.button{display:inline-flex;align-items:center;gap:12px;text-decoration:none;color:#161620;background:var(--accent);border:1px solid var(--accent);padding:12px 16px}
+.button:hover{background:var(--ink);border-color:var(--ink)}
+.art{position:relative;min-width:0}
+.art img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border:1px solid var(--line)}
+.art figcaption{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 0;color:var(--muted);font-size:10px}
+@media(max-width:720px){.hero{display:flex;flex-direction:column;align-items:stretch;gap:20px;padding:26px 0 16px}.hero h1{font-size:clamp(3.2rem,12vw,5rem);margin:8px 0 12px}.concept{margin:11px 0 14px}.hero .note{font-size:16px}.art{order:-1}.art figcaption{padding:6px 0}}
+</style>
+<section class="hero" aria-labelledby="artist">
+ <div>
+  <p class="mono tag">VENNO × Latin Mafia</p>
+  <h1 id="artist">Latin Mafia</h1>
+  <p class="note">I’ve been trying different sounds on this project, and we’re going for a distinct creative direction for the visuals. A lot of the songs have an upbeat rhythm and vibe, but the lyrics are darker. If I had to describe the songs in one word, it’d be contrast. The album starts in Casa de Campo during the day and ends up in Boca Chica at night.</p>
+  <p class="concept">We’re building a visual identity around those two places. Our animation team is creating a world for the music videos and visualizers, with characters and settings that carry across the album.</p>
+  <a href="#listen" class="button">Hear the demos <span aria-hidden="true">↓</span></a>
+ </div>
+ <figure class="art"><img src="latin-mafia.jpg" alt="Latin Mafia in the album world" width="989" height="553"><figcaption class="mono"><span>Latin Mafia in the album world</span></figcaption></figure>
 </section>
 
 <style>
-.prev{border-top:1px solid var(--line);padding:clamp(40px,6vw,80px) 0 40px}
-.prev h2{margin:0;font:400 clamp(48px,7vw,92px)/1 "Instrument Serif",Georgia,serif;letter-spacing:-.02em}
-.intro{margin:20px 0 0;max-width:46em;color:var(--dim);font-size:clamp(16px,1.3vw,17px)}
-.intro b{color:var(--ink);font-weight:700}
-.intro i{color:var(--ink)}
-.list{margin-top:clamp(32px,4vw,48px);display:grid;gap:10px}
-.dl{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:var(--dim);border:1px solid var(--line);text-decoration:none;transition:color .2s,border-color .2s,background .2s;flex:none}
-.dl:hover,.dl:focus-visible{color:var(--ink);border-color:rgba(174,188,255,.55);background:rgba(174,188,255,.1);outline:none}
-.dl svg{width:16px;height:16px}
-.all{display:inline-flex;align-items:center;gap:10px;margin-top:22px;padding:12px 18px;min-height:44px;border:1px solid rgba(174,188,255,.4);border-radius:2px;color:var(--glow);text-decoration:none;transition:background .2s,color .2s}
-.all:hover,.all:focus-visible{background:rgba(174,188,255,.12);color:var(--ink);outline:none}
-.all svg{width:14px;height:14px}
-.end{display:flex;align-items:center;gap:14px}
-.trk{position:relative;display:grid;grid-template-columns:52px minmax(0,1fr) auto;align-items:center;gap:18px;padding:16px 22px 16px 16px;border-radius:14px;background:var(--card);border:1px solid var(--line);cursor:pointer;transition:background .3s,border-color .3s,transform .3s,box-shadow .3s;touch-action:manipulation;user-select:none;-webkit-user-select:none}
-@media(hover:hover){.trk:hover{background:rgba(34,42,90,.6);transform:translateY(-2px)}}
-.trk.on{border-color:rgba(174,188,255,.55);background:rgba(40,50,112,.6);box-shadow:0 0 50px -12px rgba(140,160,255,.65)}
-.pb{width:52px;height:52px;border-radius:50%;border:0;background:var(--ink);color:#0b0d1a;display:grid;place-items:center;cursor:pointer;transition:transform .2s,background .3s;touch-action:manipulation}
-@media(hover:hover){.pb:hover{transform:scale(1.08)}}.pb:focus-visible{outline:2px solid var(--glow);outline-offset:3px}
-.trk.on .pb{background:var(--glow)}
-.pb svg{width:18px;height:18px}
-.nm{font-weight:700;font-size:clamp(18px,2vw,22px);letter-spacing:-.01em;display:flex;align-items:center;gap:12px;white-space:nowrap;overflow:hidden}
-.nm .s{overflow:hidden;text-overflow:ellipsis}
-.n{color:var(--dim);font:500 13px "JetBrains Mono",monospace}
-.eq{display:none;gap:3px;align-items:flex-end;height:16px;flex:none}
-.eq i{width:3px;height:16px;background:var(--glow);border-radius:2px;transform-origin:bottom;animation:eq .9s ease-in-out infinite}
-.eq i:nth-child(2){animation-delay:-.3s}.eq i:nth-child(3){animation-delay:-.6s}.eq i:nth-child(4){animation-delay:-.15s}
-@keyframes eq{0%,100%{transform:scaleY(.2)}50%{transform:scaleY(1)}}
-.trk.on.pl .eq{display:flex}
-.bar{margin-top:12px;height:4px;border-radius:4px;background:rgba(174,188,255,.18);cursor:pointer;position:relative}
-.bar::before{content:"";position:absolute;inset:-12px 0}
-.bar b{display:block;height:100%;width:100%;transform-origin:left;transform:scaleX(0);border-radius:4px;background:linear-gradient(90deg,var(--glow),var(--ember))}
-.t{color:var(--dim);font:500 13px "JetBrains Mono",monospace;white-space:nowrap}
-@media(max-width:520px){.trk{grid-template-columns:46px minmax(0,1fr) auto;gap:12px;padding:14px 12px 14px 12px}.pb{width:46px;height:46px}.t{font-size:12px}.end{flex-direction:column-reverse;align-items:flex-end;gap:6px}.dl{width:40px;height:40px}}
-.foot{padding:48px 0 calc(130px + env(safe-area-inset-bottom));color:var(--dim);text-align:center;font-size:13px}
+.listen{max-width:100%;padding:0 0 40px;scroll-margin-top:18px}
+.listen-head{display:flex;align-items:end;justify-content:space-between;gap:16px;padding:20px 0 13px;border-top:1px solid var(--line)}
+.listen h2{font:400 clamp(2rem,4vw,3.6rem)/1 Georgia,serif;letter-spacing:-.055em}
+.status{margin-bottom:14px;color:var(--muted);font-size:13px;max-width:86ch}
+.all{display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:var(--accent);border:1px solid var(--line);padding:10px 14px;white-space:nowrap}
+.all:hover{border-color:var(--accent)}
+.track-list{border-top:1px solid var(--line)}
+.track{display:grid;grid-template-columns:36px 1fr 51px 36px 36px;align-items:center;gap:9px;width:100%;padding:10px 9px;border-bottom:1px solid var(--line);cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.track:hover,.track.on{background:#ffffff0d}
+.track.on .track-title,.track.on .track-num{color:var(--accent)}
+.track-title{display:block;font-size:clamp(16px,2vw,21px);font-weight:700;line-height:1.17;overflow-wrap:anywhere}
+.track-num,.track-time{color:var(--muted)}
+.pg{display:block;height:2px;margin-top:7px;background:var(--line);overflow:hidden;visibility:hidden}
+.track.on .pg{visibility:visible}
+.pg b{display:block;height:100%;width:100%;transform-origin:left;transform:scaleX(0);background:linear-gradient(90deg,var(--accent),var(--ember))}
+.track-icon,.dl{border:1px solid var(--line);border-radius:50%;width:33px;height:33px;display:grid;place-items:center;color:var(--accent);background:transparent;padding:0}
+.track-icon svg,.dl svg{width:13px;height:13px}
+.dl{color:var(--muted);text-decoration:none}.dl:hover{color:var(--ink);border-color:var(--accent)}
+.reply{margin-top:18px;font-size:14px}.reply .mono{display:block;margin-top:8px;color:var(--accent)}
+@media(max-width:720px){.listen-head{align-items:center}.all{padding:8px;font-size:9px}.track{grid-template-columns:23px 1fr 32px 32px;gap:7px;padding:9px 3px}.track-time{display:none}.track-icon,.dl{width:30px;height:30px}}
 </style>
-<section class="prev" id="demos">
-  <h2>Song previews</h2>
-  <p class="intro">These demos are works in progress. We’re finishing production and recording, and <b>Eddie Ortega will mix and master the album.</b> His engineering credits include immersive mixes on Bad Bunny’s <i>X 100PRE</i> and <i>EL ÚLTIMO TOUR DEL MUNDO</i>, as well as work with Drake, J Balvin, Nicky Jam, Manuel Turizo, Anuel AA, Eladio Carrión, and Dei V.</p>
-  <a class="all lbl" href="https://vennord.github.io/latin-mafia/VENNO-Latin-Mafia-demos.zip" download="VENNO x Latin Mafia - demos.zip" target="_blank" rel="noopener">Download all demos <svg viewBox="0 0 14 14"><path d="M7 1v8M3 5.5 7 9.5l4-4M1.5 12.5h11" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
-  <div class="list" id="list" aria-label="Demos"></div>
+<section class="listen" id="listen" aria-labelledby="listen-heading">
+ <div class="listen-head"><h2 id="listen-heading">Song previews</h2><a class="all mono" href="https://vennord.github.io/latin-mafia/VENNO-Latin-Mafia-demos.zip" download="VENNO x Latin Mafia - demos.zip" target="_blank" rel="noopener">Download all ↓</a></div>
+ <p class="status">These demos are works in progress. We’re finishing production and recording, and <strong>Eddie Ortega will mix and master the album.</strong> His engineering credits include immersive mixes on Bad Bunny’s <i>X 100PRE</i> and <i>EL ÚLTIMO TOUR DEL MUNDO</i>, as well as work with Drake, J Balvin, Nicky Jam, Manuel Turizo, Anuel AA, Eladio Carrión, and Dei V.</p>
+ <div class="track-list" id="list"></div>
+ <p class="reply">If a track resonates with you, let me know and I’ll send everything you need.<span class="mono">— Roberto</span></p>
 </section>
-<p class="foot">VENNO · Private listen · Please don’t share</p>
-</div>
+</main>
 
 <style>
-.np{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));z-index:5;width:min(560px,calc(100% - 24px));display:grid;grid-template-columns:48px minmax(0,1fr) auto;align-items:center;gap:14px;padding:10px 12px 10px 10px;border-radius:16px;background:rgba(14,17,38,.86);border:1px solid rgba(174,188,255,.28);box-shadow:0 20px 50px -16px rgba(0,0,0,.8);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);transform:translate(-50%,140%);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
-.np.show{transform:translate(-50%,0)}
-.np img{width:48px;height:48px;border-radius:8px;object-fit:cover;display:block}
-.np .tt{font-weight:700;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.np .ar{color:var(--dim);font-size:13px}
-.np .ctl{display:flex;gap:6px}
-.np button{width:44px;height:44px;border-radius:50%;border:0;background:transparent;color:var(--ink);display:grid;place-items:center;cursor:pointer;touch-action:manipulation}
-.np button.pp{background:var(--ink);color:#0b0d1a}
-.np button svg{width:18px;height:18px}
-.np button:focus-visible{outline:2px solid var(--glow);outline-offset:2px}
-.np .pr{position:absolute;left:12px;right:12px;bottom:0;height:2px;border-radius:2px;overflow:hidden}
-.np .pr b{display:block;height:100%;width:100%;transform-origin:left;transform:scaleX(0);background:linear-gradient(90deg,var(--glow),var(--ember))}
+.dock{position:fixed;z-index:5;bottom:0;left:0;right:0;background:#14141dfa;border-top:1px solid var(--line);min-height:69px;padding:10px 4vw;padding-bottom:calc(10px + env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:space-between;gap:10px}
+.dock[hidden]{display:none}
+.now{display:grid;gap:2px;min-width:0}.now strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ctl{display:flex;align-items:center;gap:8px;flex:none}
+.ctl button{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:transparent;display:grid;place-items:center;padding:0;color:var(--ink)}
+.ctl button.pp{width:44px;height:44px;background:var(--accent);border-color:var(--accent);color:#161620}
+.ctl svg{width:15px;height:15px}
+.dock .t{color:var(--muted);font:700 11px ui-monospace,Menlo,monospace;letter-spacing:.06em;white-space:nowrap}
+.dbar{position:absolute;left:0;right:0;top:-1px;height:2px;cursor:pointer}
+.dbar::before{content:"";position:absolute;inset:-8px 0}
+.dbar b{display:block;height:100%;width:100%;transform-origin:left;transform:scaleX(0);background:linear-gradient(90deg,var(--accent),var(--ember))}
+@media(max-width:720px){.now strong{font-size:12px}.dock .t{display:none}}
 </style>
-<div class="np" id="np" aria-label="Now playing">
-  <img src="cover-512.jpg" alt="">
-  <div><div class="tt" id="npT">—</div><div class="ar">VENNO</div></div>
-  <div class="ctl">
-    <button id="npPrev" aria-label="Previous"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button>
-    <button id="npPP" class="pp" aria-label="Pause"></button>
-    <button id="npNext" aria-label="Next"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button>
-  </div>
-  <div class="pr"><b id="npBar"></b></div>
+<div class="dock" id="dock" hidden>
+ <div class="dbar"><b id="dBar"></b></div>
+ <div class="now" aria-live="polite"><small class="tag mono">Now playing</small><strong id="dT"></strong></div>
+ <div class="ctl">
+  <span class="t" id="dTime"></span>
+  <button id="dPrev" aria-label="Previous"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button>
+  <button id="dPP" class="pp" aria-label="Pause"></button>
+  <button id="dNext" aria-label="Next"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button>
+ </div>
 </div>
 
 <audio id="au" preload="metadata" playsinline></audio>
@@ -164,15 +132,16 @@ const fmt=s=>{s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+":"+String(
 const PLAY='<svg viewBox="0 0 24 24"><path fill="currentColor" d="M7 4.5v15l13-7.5z"/></svg>',PAUSE='<svg viewBox="0 0 24 24"><path fill="currentColor" d="M6 4h4.5v16H6zM13.5 4H18v16h-4.5z"/></svg>';
 const DL='<svg viewBox="0 0 16 16"><path d="M8 1.5v9M4 6.5l4 4 4-4M2 14h12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const $=id=>document.getElementById(id);
-const list=$("list"),au=$("au"),np=$("np"),npT=$("npT"),npPP=$("npPP"),npBar=$("npBar");
-list.innerHTML=T.map((t,i)=>`<div class="trk" data-i="${i}"><button class="pb" aria-label="Play ${t[0]}">${PLAY}</button><div><div class="nm"><span class="n">${String(i+1).padStart(2,"0")}</span><span class="s">${t[0]}</span><span class="eq"><i></i><i></i><i></i><i></i></span></div><div class="bar"><b></b></div></div><div class="end"><span class="t">${fmt(t[2])}</span><a class="dl" href="${t[1]}" download="VENNO - ${t[0]} (demo).mp3" target="_blank" rel="noopener" aria-label="Download ${t[0]}" title="Download">${DL}</a></div></div>`).join("");
+const list=$("list"),au=$("au"),dock=$("dock"),dT=$("dT"),dPP=$("dPP"),dBar=$("dBar"),dTime=$("dTime");
+list.innerHTML=T.map((t,i)=>`<div class="track" role="button" tabindex="0" data-i="${i}"><span class="track-num">${String(i+1).padStart(2,"0")}</span><span><span class="track-title">${t[0]}</span><span class="pg"><b></b></span></span><span class="track-time">${fmt(t[2])}</span><span class="track-icon" aria-hidden="true">${PLAY}</span><a class="dl" href="${t[1]}" download="VENNO - ${t[0]} (demo).mp3" target="_blank" rel="noopener" aria-label="Download ${t[0]}" title="Download">${DL}</a></div>`).join("");
 list.addEventListener("click",e=>{if(e.target.closest(".dl"))e.stopPropagation()},true);
-const rows=[...list.children].map(r=>({r,b:r.querySelector(".pb"),bar:r.querySelector(".bar b"),t:r.querySelector(".t")}));
+const rows=[...list.children].map(r=>({r,ic:r.querySelector(".track-icon"),bar:r.querySelector(".pg b"),t:r.querySelector(".track-time")}));
 let cur=-1,shown=-2,retry=0;
 
 const ui=()=>{const pl=cur>=0&&!au.paused,key=cur*2+(pl?1:0);if(key===shown)return;shown=key;
-  rows.forEach((o,i)=>{const on=i===cur,p=on&&pl;o.r.classList.toggle("on",on);o.r.classList.toggle("pl",p);o.b.innerHTML=p?PAUSE:PLAY;o.b.setAttribute("aria-label",(p?"Pause ":"Play ")+T[i][0]);if(!on){o.bar.style.transform="scaleX(0)";o.t.textContent=fmt(T[i][2])}});
-  np.classList.toggle("show",cur>=0);if(cur>=0){npT.textContent=T[cur][0];npPP.innerHTML=pl?PAUSE:PLAY;npPP.setAttribute("aria-label",pl?"Pause":"Play")}else npBar.style.transform="scaleX(0)"};
+  rows.forEach((o,i)=>{const on=i===cur,p=on&&pl;o.r.classList.toggle("on",on);o.r.setAttribute("aria-pressed",String(p));o.ic.innerHTML=p?PAUSE:PLAY;if(!on){o.bar.style.transform="scaleX(0)";o.t.textContent=fmt(T[i][2])}});
+  dock.hidden=cur<0;document.body.classList.toggle("playing",cur>=0);
+  if(cur>=0){dT.textContent=T[cur][0];dPP.innerHTML=pl?PAUSE:PLAY;dPP.setAttribute("aria-label",pl?"Pause":"Play")}else dBar.style.transform="scaleX(0)"};
 
 /* Lock screen / car / Bluetooth */
 const ms="mediaSession" in navigator?navigator.mediaSession:null;
@@ -215,20 +184,19 @@ let stallT;au.addEventListener("waiting",()=>{clearTimeout(stallT);const i=cur,t
 au.addEventListener("playing",()=>clearTimeout(stallT));
 
 /* Progress: light work, skipped while the screen is off */
-au.addEventListener("timeupdate",()=>{if(cur<0||document.hidden)return;const o=rows[cur],d=isFinite(au.duration)&&au.duration>0?au.duration:T[cur][2],f=Math.min(1,au.currentTime/d);o.bar.style.transform=npBar.style.transform="scaleX("+f+")";o.t.textContent=fmt(au.currentTime)+" / "+fmt(d)});
+au.addEventListener("timeupdate",()=>{if(cur<0||document.hidden)return;const o=rows[cur],d=isFinite(au.duration)&&au.duration>0?au.duration:T[cur][2],f=Math.min(1,au.currentTime/d);o.bar.style.transform=dBar.style.transform="scaleX("+f+")";dTime.textContent=fmt(au.currentTime)+" / "+fmt(d)});
 
-rows.forEach((o,i)=>{o.r.addEventListener("click",e=>{if(e.target.closest(".bar")&&cur===i)return;go(i)});
-  o.r.querySelector(".bar").addEventListener("click",e=>{if(cur!==i)return;const rc=e.currentTarget.getBoundingClientRect();if(isFinite(au.duration)){au.currentTime=au.duration*Math.min(1,Math.max(0,(e.clientX-rc.left)/rc.width));pos()}})});
-npPP.addEventListener("click",()=>{if(cur>=0)go(cur)});
-$("npNext").addEventListener("click",()=>{if(cur>=0)next()});
-$("npPrev").addEventListener("click",prev);
-document.addEventListener("keydown",e=>{if(e.code==="Space"&&cur>=0&&e.target===document.body){e.preventDefault();go(cur)}});
+rows.forEach((o,i)=>{o.r.addEventListener("click",()=>go(i));o.r.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target===o.r){e.preventDefault();go(i)}})});
+document.querySelector(".dbar").addEventListener("click",e=>{if(cur<0||!isFinite(au.duration))return;const rc=e.currentTarget.getBoundingClientRect();au.currentTime=au.duration*Math.min(1,Math.max(0,(e.clientX-rc.left)/rc.width));pos()});
+dPP.addEventListener("click",()=>{if(cur>=0)go(cur)});
+$("dNext").addEventListener("click",()=>{if(cur>=0)next()});
+$("dPrev").addEventListener("click",prev);
 
 /* Stars: one loop only, paused when the screen is off */
 const c=$("stars"),x=c.getContext("2d");let S=[],W,H,raf=0;
 const rm=matchMedia("(prefers-reduced-motion:reduce)").matches;
-let lw=0;const size=()=>{if(innerWidth===lw&&S.length)return;lw=innerWidth;const d=Math.min(devicePixelRatio||1,1.5);W=innerWidth;H=innerHeight;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);S=Array.from({length:Math.min(140,Math.round(W*H/12000))},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.3+.2,p:Math.random()*6.28,v:Math.random()*.15+.03}));if(rm)draw(0)};
-const draw=t=>{raf=0;x.clearRect(0,0,W,H);x.fillStyle="#dfe4ff";for(const s of S){x.globalAlpha=.25+.55*(.5+.5*Math.sin(t/900+s.p));x.beginPath();x.arc(s.x,s.y,s.r,0,6.28);x.fill();if(!rm){s.y-=s.v;if(s.y<-2){s.y=H+2;s.x=Math.random()*W}}}if(!rm&&!document.hidden)raf=requestAnimationFrame(draw)};
+let lw=0;const size=()=>{if(innerWidth===lw&&S.length)return;lw=innerWidth;const d=Math.min(devicePixelRatio||1,1.5);W=innerWidth;H=innerHeight;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);S=Array.from({length:Math.min(120,Math.round(W*H/14000))},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.2+.2,p:Math.random()*6.28,v:Math.random()*.12+.03}));if(rm)draw(0)};
+const draw=t=>{raf=0;x.clearRect(0,0,W,H);x.fillStyle="#e4e8ff";for(const s of S){x.globalAlpha=.2+.5*(.5+.5*Math.sin(t/900+s.p));x.beginPath();x.arc(s.x,s.y,s.r,0,6.28);x.fill();if(!rm){s.y-=s.v;if(s.y<-2){s.y=H+2;s.x=Math.random()*W}}}if(!rm&&!document.hidden)raf=requestAnimationFrame(draw)};
 const start=()=>{if(!rm&&!raf&&!document.hidden)raf=requestAnimationFrame(draw)};
 document.addEventListener("visibilitychange",()=>{if(document.hidden){cancelAnimationFrame(raf);raf=0}else{start();if(cur>=0){shown=-2;ui();pos()}}});
 size();addEventListener("resize",size);rm?draw(0):start();
