@@ -133,7 +133,7 @@ h1,h2,h3,p,figure,ul{margin:0}ul{padding:0;list-style:none}.wrap{position:relati
 .dbar::before{content:"";position:absolute;inset:-8px 0}
 .dbar b{display:block;height:100%;width:100%;transform-origin:left;transform:scaleX(0);background:linear-gradient(90deg,var(--accent),var(--ember))}
 @media(max-width:720px){.now strong{font-size:12px}.dock .t{display:none}}
-</style>
+.wip{display:inline-block;font:700 9px/1 ui-monospace,Menlo,monospace;letter-spacing:.1em;text-transform:uppercase;color:#ff8a5c;border:1px solid #ff8a5c66;padding:4px 7px;margin-left:9px;vertical-align:middle;white-space:nowrap}</style>
 </head>
 <body>
 <div class="sky" aria-hidden="true"><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div><canvas id="stars"></canvas></div>
@@ -307,7 +307,7 @@ h1,h2,h3,p,figure,ul{margin:0}ul{padding:0;list-style:none}.wrap{position:relati
 <script>
 {
 /* [title, file, seconds, side, working-title?] */
-const T=[["lmk...","16-lmk.mp3",137,"SIDE B",0],["zero sentimientos","12-zero-sentimientos.mp3",144,"SIDE B",0],["ahora le da","04-ahora-le-da.mp3",125,"SIDE A",0],["tarde","14-tarde.mp3",179,"SIDE B",0],["de ti a mi interlude","10-de-ti-a-mi-interlude.mp3",120,"INTERLUDE",0],["saküra","06-sakura.mp3",170,"SIDE A",0],["piensas en mi","13-piensas-en-mi.mp3",84,"SIDE B",0],["casa de tu pai","18-casa-de-tu-pai.mp3",160,"SIDE B",0],["claridad","19-claridad.mp3",151,"SIDE B",0],["ibiza","05-ibiza.mp3",179,"SIDE A",0],["dreamland","11-dreamland.mp3",145,"SIDE B",0],["lo que pase","07-lo-que-pase.mp3",167,"SIDE A",0],["si se fue","15-si-se-fue.mp3",164,"SIDE B",0],["borracho","17-borracho.mp3",144,"SIDE B",0],["i think we missed our chance.","09-i-think-we-missed-our-chance.mp3",123,"SIDE A",0],["intro (pasa tiempo)","01-intro-pasa-tiempo.mp3",182,"SIDE A",0],["pa ti ti","02-pa-ti-ti.mp3",141,"SIDE A",0],["polvito rosa","03-polvito-rosa.mp3",156,"SIDE A",0]];
+const T=[["lmk...","16-lmk.mp3",137,"SIDE B",0],["zero sentimientos","12-zero-sentimientos.mp3",144,"SIDE B",0],["ahora le da","04-ahora-le-da.mp3",125,"SIDE A",0],["tarde","14-tarde.mp3",179,"SIDE B",0],["de ti a mi interlude","10-de-ti-a-mi-interlude.mp3",120,"INTERLUDE",0],["saküra","06-sakura.mp3",170,"SIDE A",0,"For Cloonee"],["piensas en mi","13-piensas-en-mi.mp3",84,"SIDE B",0],["casa de tu pai","18-casa-de-tu-pai.mp3",160,"SIDE B",0],["claridad","19-claridad.mp3",151,"SIDE B",0],["ibiza","05-ibiza.mp3",179,"SIDE A",0],["dreamland","11-dreamland.mp3",145,"SIDE B",0],["lo que pase","07-lo-que-pase.mp3",167,"SIDE A",0],["si se fue","15-si-se-fue.mp3",164,"SIDE B",0],["borracho","17-borracho.mp3",144,"SIDE B",0],["i think we missed our chance.","09-i-think-we-missed-our-chance.mp3",123,"SIDE A",0,"For Cloonee"],["intro (pasa tiempo)","01-intro-pasa-tiempo.mp3",182,"SIDE A",0],["pa ti ti","02-pa-ti-ti.mp3",141,"SIDE A",0],["polvito rosa","03-polvito-rosa.mp3",156,"SIDE A",0]];
 const SIDES={"SIDE A":["Side A · Day","Casa de Campo"],"INTERLUDE":["Between the two sides","Interlude"],"SIDE B":["Side B · Night","Boca Chica"]};
 const fmt=s=>{s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")};
 const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -317,7 +317,7 @@ const $=id=>document.getElementById(id);
 const list=$("list"),au=$("au"),dock=$("dock"),dT=$("dT"),dPP=$("dPP"),dBar=$("dBar"),dTime=$("dTime");
 let html="",last="";
 T.forEach((t,i)=>{if(false&&t[3]!==last){last=t[3];const s=SIDES[t[3]];html+=`<div class="side-label mono"><span>${s[0]}</span><b>${s[1]}</b></div>`}
-  html+=`<div class="track" role="button" tabindex="0" data-i="${i}"><span class="track-num">${String(i+1).padStart(2,"0")}</span><span><span class="track-title">${esc(t[0])}${t[4]?'<i>working title</i>':''}</span><span class="pg"><b></b></span></span><span class="track-time">${fmt(t[2])}</span><span class="track-icon" aria-hidden="true">${PLAY}</span></div>`});
+  html+=`<div class="track" role="button" tabindex="0" data-i="${i}"><span class="track-num">${String(i+1).padStart(2,"0")}</span><span><span class="track-title">${esc(t[0])}${t[4]?'<i>working title</i>':''}${t[5]?'<span class="wip">'+t[5]+'</span>':''}</span><span class="pg"><b></b></span></span><span class="track-time">${fmt(t[2])}</span><span class="track-icon" aria-hidden="true">${PLAY}</span></div>`});
 list.innerHTML=html;
 list.addEventListener("click",e=>{if(e.target.closest(".dl"))e.stopPropagation()},true);
 const rows=[...list.querySelectorAll(".track")].map(r=>({r,ic:r.querySelector(".track-icon"),bar:r.querySelector(".pg b"),t:r.querySelector(".track-time")}));
